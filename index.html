@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Matteprov Kap.2 – Matematik 2b</title>
+<meta name="claude:search" content="Studiesida inför ett matteprov i Matematik 2b, kapitel 2: andragradsekvationer, andragradsfunktioner, potenser, exponentialfunktioner, logaritmer och från graf till formel. Börjar med instruktionsfilmer i ordning, följt av korta sammanfattningar med grafer, övningar med lösningar, quiz och ett testprov med facit och poängräkning. Liknar en studieplan eller repetitionshäfte med flikar.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Fraunces:opsz,wght@9..144,700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#12151c);--ink:light-dark(#151a24,#e9ecf2);--mute:light-dark(#596173,#a3abbb);--line:light-dark(#dfe3ea,#2b3140);--card:light-dark(#f4f6fa,#1a1f2a);--blue:light-dark(#1f4fd1,#7ea2ff);--blueBg:light-dark(#1f4fd1,#1c3480);--hl:light-dark(#ffe94d,#6b5d00);--ok:light-dark(#11804a,#5fd39a);--bad:light-dark(#c1272d,#ff8a8f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1.1;margin:0 0 .4em}
+h2{font-size:clamp(26px,4vw,36px)}h3{font-size:21px}
+a{color:var(--blue)}mark{background:var(--hl);color:inherit;padding:0 .15em}
+.w{max-width:1100px;margin:0 auto;padding:0 18px}
+.m{color:var(--mute);font-size:15px}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--blueBg);color:#fff;background-image:linear-gradient(rgba(255,255,255,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.08) 1px,transparent 1px);background-size:28px 28px}
+header .w{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;align-items:center;padding-block:28px}
+header h1{font-size:clamp(32px,5vw,50px)}
+header p{margin:.3em 0;max-width:36em}
+.big{font-size:19px}
+header svg{width:100%;height:auto;max-height:230px}
+@media(max-width:700px){header .w{grid-template-columns:1fr}header svg{max-height:170px}}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .w{display:flex;gap:4px;overflow-x:auto}
+nav a{flex:none;padding:13px 14px;text-decoration:none;color:var(--mute);font-weight:700;border-bottom:3px solid transparent;min-height:44px}
+nav a[aria-current=true]{color:var(--ink);border-color:var(--blue)}
+main{padding-block:28px 60px}
+section[hidden]{display:none!important}
+</style>
+<header><div class="w">
+<div>
+<h1>Matteprov kapitel 2</h1>
+<p class="big">Algebra och icke-linjära modeller · Matematik 2b · prov måndag 14 december</p>
+<p>Börja med <strong>filmerna</strong>. Varje pass är: titta på filmen, läs minnesbilden, gör några övningar. Sist i kväll gör du testprovet.</p>
+</div>
+<svg viewBox="0 0 320 210" role="img" aria-label="En parabel och en exponentialkurva i ett koordinatsystem">
+<g stroke="rgba(255,255,255,.55)" stroke-width="1.5"><line x1="10" y1="170" x2="310" y2="170"/><line x1="60" y1="10" x2="60" y2="178"/></g>
+<path d="M78 20 Q140 300 202 20" fill="none" stroke="#ffe94d" stroke-width="5" stroke-linecap="round"/>
+<path d="M60 160 C150 155 220 120 300 25" fill="none" stroke="#fff" stroke-width="4" stroke-dasharray="2 9" stroke-linecap="round"/>
+<circle cx="140" cy="160" r="6" fill="#fff"/>
+<text x="20" y="198" fill="#ffe94d" font-size="15" font-family="Atkinson Hyperlegible,sans-serif">y = ax² + bx + c</text>
+<text x="215" y="198" fill="#fff" font-size="15" font-family="Atkinson Hyperlegible,sans-serif">y = C·aˣ</text>
+</svg>
+</div></header>
+<nav><div class="w">
+<a href="#filmer">1. Filmer</a><a href="#plan">Studieplan</a><a href="#inlasning">Minnesbilder</a><a href="#ovningar">Övningar</a><a href="#quiz">Quiz</a><a href="#testprov">Testprov</a>
+</div></nav>
+
+<main class="w">
+
+<style>
+.film{display:grid;grid-template-columns:150px minmax(0,1fr);gap:16px;align-items:center;padding:14px;border:1px solid var(--line);border-radius:12px;margin-bottom:12px;background:var(--bg)}
+.film.done{opacity:.6}
+.play{display:grid;place-items:center;aspect-ratio:16/10;border-radius:9px;background:var(--blueBg);color:#fff;text-decoration:none;font-weight:700;position:relative}
+.play::before{content:"";width:0;height:0;border-left:22px solid #ffe94d;border-top:14px solid transparent;border-bottom:14px solid transparent;margin-left:6px}
+.film h3{margin:0 0 .15em;font-size:19px}
+.tag{display:inline-block;font-size:13px;font-weight:700;padding:1px 8px;border-radius:99px;margin-right:6px}
+.must{background:var(--hl)}.opt{border:1px solid var(--line);color:var(--mute)}
+.film label{display:inline-flex;gap:8px;align-items:center;min-height:44px;font-weight:700}
+.film input{width:22px;height:22px}
+.step{display:flex;gap:10px;align-items:baseline;margin:26px 0 10px}
+.step b{font-family:Fraunces,Georgia,serif;font-size:28px;color:var(--blue)}
+.bar{height:10px;border-radius:9px;background:var(--card);overflow:hidden;margin:6px 0 18px}.bar i{display:block;height:100%;background:var(--blue);width:0}
+@media(max-width:520px){.film{grid-template-columns:96px minmax(0,1fr);gap:12px}.play::before{border-left-width:16px;border-top-width:10px;border-bottom-width:10px}}
+</style>
+<section id="filmer">
+<h2>Filmerna först</h2>
+<p>Titta på filmerna i den här ordningen. De gula (<span class="tag must">Måste</span>) täcker det som brukar komma på provet. Hinner du mer tar du de grå. Pausa filmen och räkna med när läraren i filmen räknar ett exempel. Efter varje film: läs minnesbilden och gör övningarna som står under filmen.</p>
+<p class="m">Filmerna ligger på Vidma (vidma.se). Logga in med skolkontot om sidan ber om det.</p>
+<p><strong id="fCount">0</strong> av <span id="fTot"></span> filmer sedda</p>
+<div class="bar"><i id="fBar"></i></div>
+<div id="filmList"></div>
+</section>
+
+<style>
+.plan{display:grid;gap:10px}
+.pass{display:grid;grid-template-columns:90px minmax(0,1fr);gap:14px;padding:14px;border-radius:12px;background:var(--card)}
+.pass .t{font-family:Fraunces,Georgia,serif;font-size:22px;color:var(--blue)}
+.pass ol{margin:.3em 0 0;padding-left:1.2em}
+.pass label{display:inline-flex;gap:8px;align-items:center;min-height:44px;font-weight:700}
+.pass input{width:22px;height:22px}
+.tl{display:flex;height:34px;border-radius:9px;overflow:hidden;margin:16px 0 22px;font-size:13px;font-weight:700}
+.tl span{display:grid;place-items:center;color:#fff;background:var(--blueBg);border-right:2px solid var(--bg);white-space:nowrap;overflow:hidden}
+.tl span.p{background:var(--line);color:var(--ink)}.tl span.x{background:#b8860b}
+</style>
+<section id="plan" hidden>
+<h2>Studieplan för söndag kväll</h2>
+<p>Ungefär 3 timmar med pauser. Varje pass börjar med en film. Bocka av när passet är klart.</p>
+<div class="tl" aria-hidden="true"><span style="width:20%">2.1</span><span style="width:20%">2.2</span><span class="p" style="width:5%"></span><span style="width:12%">2.3</span><span style="width:18%">2.4</span><span style="width:7%">2.5</span><span class="p" style="width:3%"></span><span class="x" style="width:15%">Testprov</span></div>
+<div class="plan" id="planList"></div>
+<p class="m">Tips: en film plus övningar och sedan en kort paus fungerar bättre än att se alla filmer i rad. Ta en riktig paus mitt i, med vatten och något att äta.</p>
+</section>
+
+<style>
+.card{border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:16px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:start}
+@media(max-width:760px){.two{grid-template-columns:1fr}}
+.rule{background:var(--card);border-left:5px solid var(--blue);padding:10px 14px;border-radius:0 9px 9px 0;margin:8px 0;font-size:18px}
+.pic{background:var(--hl);padding:8px 12px;border-radius:9px;margin:8px 0}
+.ex{font-family:ui-monospace,Consolas,monospace;font-size:15.5px;background:var(--card);padding:10px 14px;border-radius:9px;white-space:pre-wrap;overflow-wrap:anywhere;margin:8px 0}
+.flink{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:6px 14px;border-radius:99px;background:var(--blueBg);color:#fff;text-decoration:none;font-weight:700;margin:2px 6px 6px 0;font-size:15px}
+.flink::before{content:"▶";color:#ffe94d}
+.sec{margin:34px 0 10px;padding-top:10px;border-top:3px solid var(--ink)}
+svg.g{width:100%;height:auto;background:var(--bg);border:1px solid var(--line);border-radius:10px}
+svg.g text{font:13px "Atkinson Hyperlegible",sans-serif;fill:var(--ink)}
+.meth{display:grid;gap:8px}
+.meth div{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:10px;padding:10px 12px;border-radius:9px;background:var(--card)}
+@media(max-width:520px){.meth div{grid-template-columns:1fr}}
+</style>
+<section id="inlasning" hidden>
+<h2>Minnesbilder</h2>
+<p>En regel, en bild att komma ihåg och lärarens egna exempel för varje område. Titta på filmen först, och läs sedan kortet.</p>
+
+<h3 class="sec">2.1 Andragradsekvationer <span class="m">s. 88–102</span></h3>
+<a class="flink" href="https://vidma.se/andragradsekvationer">Film: tre lösningsmetoder</a><a class="flink" href="https://vidma.se/antalet-losningar-till-en-andragradsekvation">Film: antalet lösningar</a>
+
+<div class="card"><h3>Välj metod: titta på ekvationen</h3>
+<div class="meth">
+<div><span><strong>Inget x-led</strong> (b = 0)<br>3x² − 15 = 0</span><span>→ <strong>Kvadratrotsmetoden</strong>: få x² ensamt, ta ±√</span></div>
+<div><span><strong>Ingen konstant</strong> (c = 0)<br>x² + 6x = 0</span><span>→ <strong>Nollproduktsmetoden</strong>: bryt ut x</span></div>
+<div><span><strong>Redan faktoriserad</strong><br>(x − 2)(x + 3) = 0</span><span>→ <strong>Nollproduktsmetoden</strong> direkt</span></div>
+<div><span><strong>Allt finns med</strong><br>x² + 3x − 4 = 0</span><span>→ <strong>pq-formeln</strong></span></div>
+</div></div>
+
+<div class="two">
+<div class="card"><h3>Kvadratrotsmetoden</h3>
+<div class="rule">x² = a ger x = <strong>±</strong>√a, alltså två svar</div>
+<div class="pic">Minnesbild: gräsmattan. Kvadratisk gräsmatta på 625 m² ger x² = 625, x = ±25. Men en sida kan inte vara negativ, så sidan är 25 m.</div>
+<div class="ex">3x² − 15 = 0
+3x² = 15
+x² = 5
+x = ±√5   (x₁ = √5, x₂ = −√5)</div>
+</div>
+<div class="card"><h3>Nollproduktsmetoden</h3>
+<div class="rule">Om A · B = 0 måste A = 0 eller B = 0</div>
+<div class="pic">Minnesbild: två lådor som multipliceras och ger noll. Någon av lådorna måste vara tom.</div>
+<div class="ex">x² + 6x = 0
+x(x + 6) = 0     ← bryt ut x
+x₁ = 0   x₂ = −6
+
+(x − 2)(x + 3) = 0
+x₁ = 2   x₂ = −3</div>
+</div>
+</div>
+
+<div class="card"><h3>pq-formeln</h3>
+<div class="two"><div>
+<div class="rule">x² + px + q = 0<br>x = −<sup>p</sup>⁄<sub>2</sub> ± √( (<sup>p</sup>⁄<sub>2</sub>)² − q )</div>
+<div class="pic">Viktigt: det måste stå <strong>1·x²</strong>. Står det 5x² delar du hela ekvationen med 5 först.</div>
+<p><strong>Halva p, byt tecken, ± roten ur (halva p i kvadrat minus q).</strong></p>
+</div><div>
+<div class="ex">x² + 3x − 4 = 0      p = 3, q = −4
+x = −3/2 ± √(9/4 + 4)
+x = −3/2 ± √(25/4) = −3/2 ± 5/2
+x₁ = 1   x₂ = −4
+
+5x² + 10x − 15 = 0   | dela med 5
+x² + 2x − 3 = 0
+x = −1 ± √(1 + 3) = −1 ± 2
+x₁ = 1   x₂ = −3</div>
+</div></div></div>
+
+<div class="two">
+<div class="card"><h3>Hur många lösningar?</h3>
+<div class="rule">Titta på det som står under roten: (p/2)² − q</div>
+<p><strong>Positivt</strong> ger två lösningar. <strong>Noll</strong> ger en lösning. <strong>Negativt</strong> ger inga (reella) lösningar, eftersom man inte kan ta roten ur ett negativt tal.</p>
+<div class="ex">x² − 4x + 3 = 0 → 4 − 3 = 1  → två
+x² − 4x + 4 = 0 → 4 − 4 = 0  → en
+x² − 4x + 5 = 0 → 4 − 5 = −1 → inga</div>
+</div>
+<div class="card"><h3>Kvadratkomplettering</h3>
+<div class="rule">Lägg till (halva x-koefficienten)² på båda sidor</div>
+<div class="ex">x² + 6x = 16
+x² + 6x + 3² = 16 + 3²
+(x + 3)² = 25
+x + 3 = ±5
+x₁ = 2   x₂ = −8</div>
+<p class="m">Det är så pq-formeln är framtagen. Vill du ha en enda metod räcker det att kunna pq-formeln.</p>
+</div>
+</div>
+
+<div class="card"><h3>Problemlösning med andragradsekvationer</h3>
+<div class="two"><div>
+<p><strong>1.</strong> Förstå problemet och rita. <strong>2.</strong> Kalla det okända för x. <strong>3.</strong> Ställ upp och lös ekvationen. <strong>4.</strong> Är svaret rimligt? En längd kan inte vara negativ. <strong>5.</strong> Skriv ett svar.</p>
+</div><div>
+<div class="ex">Lärarens exempel: ett tänkt tal
+(x + 4)² − 10 = 26
+(x + 4)² = 36
+x + 4 = ±6
+x₁ = 2   x₂ = −10
+Svar: talet 2 eller −10</div>
+</div></div>
+<a class="flink" href="https://vidma.se/andragradsekvationer-tillampningar-och-problemlosning">Film: problemlösning</a>
+</div>
+
+<h3 class="sec">2.2 Andragradsfunktioner <span class="m">s. 103–122</span></h3>
+<a class="flink" href="https://vidma.se/funktionsvarden-och-skrivsattet-fx">Film: f(x)</a><a class="flink" href="https://vidma.se/andragradsfunktioner">Film: grafens utseende</a><a class="flink" href="https://vidma.se/undersoka-andragradsfunktioner">Film: nollställen och min/max</a>
+
+<div class="two">
+<div class="card"><h3>Skrivsättet f(x)</h3>
+<div class="rule">f(3) = y-värdet när x = 3</div>
+<div class="pic">Minnesbild: f är en maskin. Stoppa in x, ut kommer y.</div>
+<div class="ex">g(x) = 3 − 0,5x
+g(−2) = 3 − 0,5·(−2) = 3 + 1 = 4
+
+Lös g(x) = 1:
+3 − 0,5x = 1
+−0,5x = −2
+x = 4</div>
+</div>
+<div class="card"><h3>Definitionsmängd och värdemängd</h3>
+<div class="rule">Definitionsmängd = tillåtna <strong>x</strong>. Värdemängd = de <strong>y</strong> man får ut.</div>
+<div class="pic">Lärarens stearinljus: 20 cm högt, brinner 4 cm per timme. y = 20 − 4x</div>
+<div class="ex">Ljuset är slut efter 5 h:
+Definitionsmängd: 0 ≤ x ≤ 5
+Värdemängd:       0 ≤ y ≤ 20</div>
+</div>
+</div>
+
+<div class="card"><h3>Parabeln: grafen till y = ax² + bx + c</h3>
+<div class="two"><div>
+<svg class="g" id="gMun" viewBox="0 0 320 150" role="img" aria-label="Glad mun med minpunkt när a är positivt, ledsen mun med maxpunkt när a är negativt"></svg>
+<div class="pic"><strong>a positivt</strong>: glad mun med <strong>minpunkt</strong>. <strong>a negativt</strong>: ledsen mun med <strong>maxpunkt</strong>.</div>
+</div><div>
+<p><strong>Nollställen:</strong> där grafen skär x-axeln (y = 0). Det kan finnas 0, 1 eller 2.</p>
+<p><strong>Symmetrilinje:</strong> lodrät linje mitt emellan nollställena.</p>
+<p><strong>Extrempunkt:</strong> min- eller maxpunkten. Den ligger alltid <mark>på symmetrilinjen</mark>.</p>
+<p><strong>c</strong> är där grafen skär y-axeln.</p>
+</div></div></div>
+
+<div class="card"><h3>Undersök en andragradsfunktion i tre steg</h3>
+<div class="two"><div>
+<div class="ex">y = x² − 4x + 3      (a = 1 > 0 → minpunkt)
+
+1. Nollställen: x² − 4x + 3 = 0
+   x = 2 ± √(4 − 3) = 2 ± 1
+   x₁ = 3   x₂ = 1
+
+2. Symmetrilinje: mitt emellan → x = 2
+
+3. Sätt in x = 2:
+   y = 2² − 4·2 + 3 = −1
+   Minpunkt: (2, −1)</div>
+</div><div>
+<svg class="g" id="gPar" viewBox="0 0 320 240" role="img" aria-label="Graf till y = x² − 4x + 3 med nollställen 1 och 3, symmetrilinje x = 2 och minpunkt (2, −1)"></svg>
+</div></div></div>
+
+<div class="card"><h3>Problemlösning: största värdet</h3>
+<div class="two"><div>
+<div class="ex">Hästhage med omkretsen 200 m.
+Halva omkretsen = 100 → sidorna x och 100 − x
+A = x(100 − x)
+Nollställen 0 och 100 → symmetri x = 50
+A(50) = 50 · 50 = 2500 m²</div>
+</div><div>
+<div class="ex">V(t) = 15t − 2,5t²  (miljoner kr)
+t(15 − 2,5t) = 0 → t = 0 och t = 6
+Symmetri t = 3
+V(3) = 45 − 22,5 = 22,5 Mkr (max)</div>
+</div></div>
+<a class="flink" href="https://vidma.se/andragradsfunktioner-tillampningar">Film: problemlösning</a>
+</div>
+
+<h3 class="sec">2.3 Potenser och exponentialfunktioner <span class="m">s. 123–130</span></h3>
+<a class="flink" href="https://vidma.se/potensekvationer-och-rotter">Film: potensekvationer</a><a class="flink" href="https://vidma.se/exponentialfunktioner-grunder">Film: exponentialfunktioner</a>
+
+<div class="two">
+<div class="card"><h3>Potensekvationer xⁿ = a</h3>
+<div class="rule">x = a<sup>1/n</sup>. Upphöj båda sidor till 1/n.</div>
+<div class="pic"><strong>Jämnt n</strong> (x², x⁴): två svar, ±. <strong>Udda n</strong> (x³, x⁵): ett svar.</div>
+<div class="ex">x² = 16  → x = ±4
+x³ = 9   → x = 9^(1/3) ≈ 2,08
+3x³ = 28 → x³ = 28/3 → x ≈ 2,11</div>
+</div>
+<div class="card"><h3>Potensregler att kunna</h3>
+<div class="ex">a^(1/2) = √a      49^(1/2) = 7
+a^(1/3) = ∛a      125^(1/3) = 5
+a^(−n) = 1/aⁿ     2^(−3) = 1/8
+a⁰ = 1            15⁰ = 1
+aᵐ · aⁿ = a^(m+n)  y^(1/3)·y^(1/3) = y^(2/3)</div>
+</div>
+</div>
+
+<div class="card"><h3>Exponentialfunktion y = C · aˣ</h3>
+<div class="two"><div>
+<div class="rule"><strong>C</strong> = startvärdet. <strong>a</strong> = förändringsfaktorn. <strong>x</strong> = antal år eller perioder.</div>
+<div class="pic">Ökning 15 % → a = 1,15. Minskning 20 % → a = 1 − 0,20 = 0,8.<br>a &gt; 1 ger ökning, a &lt; 1 ger minskning.</div>
+<div class="ex">350 elever, ökning 8,5 %:
+350 · 1,085 ≈ 380 elever
+
+Dator −35 %, kostar nu 6435 kr:
+0,65x = 6435 → x = 9900 kr
+
+Utsläpp 140 000 ton, −4 %/år, om 5 år:
+140 000 · 0,96⁵ ≈ 114 000 ton</div>
+</div><div>
+<svg class="g" id="gExp" viewBox="0 0 320 240" role="img" aria-label="En växande kurva med a större än 1 och en avtagande kurva med a mindre än 1"></svg>
+</div></div></div>
+
+<h3 class="sec">2.4 Logaritmer <span class="m">s. 131–147</span></h3>
+<a class="flink" href="https://vidma.se/10-logaritmer">Film: 10-logaritmer</a><a class="flink" href="https://vidma.se/losa-exponentialekvationer-algebraiskt">Film: lösa exponentialekvationer</a><a class="flink" href="https://vidma.se/problemlosning-med-logaritmer">Film: problemlösning</a>
+
+<div class="two">
+<div class="card"><h3>Vad är lg?</h3>
+<div class="rule">lg a = det tal som 10 ska upphöjas till för att bli a</div>
+<div class="pic">Minnesbild: lg frågar <strong>”10 upphöjt till vad?”</strong></div>
+<div class="ex">lg 100 = 2      (10² = 100)
+lg 1000 = 3
+lg 0,1 = −1     (10⁻¹ = 0,1)
+lg 1 = 0
+lg 7 ≈ 0,85     (räknaren)
+
+10ˣ = 18 → x = lg 18 ≈ 1,255</div>
+</div>
+<div class="card"><h3>Tre regler</h3>
+<div class="ex">10^(lg a) = a
+lg(10ᵃ) = a
+lg(aˣ) = x · lg a    ← den viktigaste!</div>
+<div class="pic">Den sista regeln låter dig flytta ner x från exponenten.</div>
+<div class="ex">3·lg(4x) = 6
+lg(4x) = 2
+4x = 10² = 100
+x = 25</div>
+</div>
+</div>
+
+<div class="card"><h3>Lös exponentialekvationer: receptet</h3>
+<div class="two"><div>
+<div class="ex">2ˣ = 3
+lg(2ˣ) = lg 3        | lg på båda sidor
+x · lg 2 = lg 3      | regeln
+x = lg 3 / lg 2 ≈ 1,58
+
+50 · 0,2ˣ = 20       | dela med 50 först!
+0,2ˣ = 0,4
+x = lg 0,4 / lg 0,2 ≈ 0,57</div>
+</div><div>
+<div class="rule">1. Få potensen ensam. 2. Ta lg på båda sidor. 3. Flytta ner x. 4. Dela.</div>
+<div class="pic"><strong>x i exponenten</strong> (2ˣ = 3) är en exponentialekvation och löses med lg.<br><strong>x i basen</strong> (x³ = 28) är en potensekvation och löses genom att upphöja till 1/n.</div>
+</div></div></div>
+
+<div class="card"><h3>Problemlösning med logaritmer</h3>
+<div class="two"><div>
+<div class="ex">Stad med 5,7 milj, ökar 2 %/år.
+När över 7,0 milj?
+5,7 · 1,02ˣ = 7,0
+1,02ˣ = 7,0/5,7
+x = lg(7,0/5,7) / lg 1,02 ≈ 10
+Svar: efter ca 10 år</div>
+</div><div>
+<div class="ex">Vilken ökning ger 7,0 milj på 15 år?
+5,7 · a¹⁵ = 7,0      ← x i basen!
+a¹⁵ = 7,0/5,7
+a = (7,0/5,7)^(1/15) ≈ 1,014
+Svar: 1,4 % per år</div>
+</div></div></div>
+
+<h3 class="sec">2.5 Från graf till formel <span class="m">s. 148–165</span></h3>
+<a class="flink" href="https://vidma.se/exponentialfunktioner-grunder">Film: exponentialfunktioner (repetition)</a><a class="flink" href="https://vidma.se/faktorform-samt-skriva-funktionen-till-en-graf">Film: formel från graf</a>
+
+<div class="two">
+<div class="card"><h3>Exponentialfunktion från två punkter</h3>
+<div class="rule">Punkten där x = 0 ger <strong>C</strong> direkt. Den andra punkten ger <strong>a</strong>.</div>
+<div class="ex">Punkterna (0, 100) och (2, 225), y = C·aˣ
+(0, 100): 100 = C·a⁰ → C = 100
+(2, 225): 225 = 100·a²
+a² = 2,25 → a = 1,5   (a &gt; 0)
+y = 100 · 1,5ˣ</div>
+<svg class="g" id="gTwo" viewBox="0 0 320 200" role="img" aria-label="Kurvan y = 100 · 1,5 upphöjt till x genom punkterna (0, 100) och (2, 225)"></svg>
+</div>
+<div class="card"><h3>Andragradsfunktion från tre punkter</h3>
+<div class="rule">Punkten där x = 0 ger <strong>c</strong>. De andra två ger ett ekvationssystem för a och b.</div>
+<div class="ex">A(−2, −4), B(0, −4), C(4, 8)
+B: c = −4
+A: 4a − 2b − 4 = −4  → 4a − 2b = 0
+C: 16a + 4b − 4 = 8  → 16a + 4b = 12
+Första ·2: 8a − 4b = 0, addera:
+24a = 12 → a = 0,5 → b = 1
+y = 0,5x² + x − 4</div>
+<div class="pic"><strong>Regression:</strong> mata in punkterna i GeoGebra och välj den modell vars kurva följer punkterna bäst (linjär, andragrad, exponentiell eller potens).</div>
+</div>
+</div>
+</section>
+
+<style>
+.flt{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 18px}
+.flt button,.btn{min-height:44px;padding:8px 16px;border-radius:99px;border:2px solid var(--blue);background:var(--bg);color:var(--blue);font-weight:700}
+.flt button[aria-pressed=true],.btn.pri{background:var(--blue);color:var(--bg)}
+.q{border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:10px}
+.q .n{font-weight:700;color:var(--blue);margin-right:6px}
+.lv{font-size:13px;font-weight:700;padding:1px 8px;border-radius:99px;border:1px solid var(--line);color:var(--mute);margin-left:6px;white-space:nowrap}
+.q details{margin-top:8px}
+.q summary{cursor:pointer;font-weight:700;min-height:36px;display:flex;align-items:center}
+.ans{color:var(--ok);font-weight:700}
+.q .ex{margin-top:6px}
+</style>
+<section id="ovningar" hidden>
+<h2>Övningar</h2>
+<p>E-nivå och C-nivå. Räkna på papper först, och kolla sedan svaret. Fastnar du öppnar du lösningen och tittar på filmen igen.</p>
+<div class="flt" id="flt"></div>
+<div id="exList"></div>
+</section>
+
+<style>
+.opts{display:grid;gap:8px;margin-top:10px}
+.opts button{text-align:start;min-height:44px;padding:9px 14px;border-radius:9px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.opts button.r{border-color:var(--ok);outline:2px solid var(--ok)}
+.opts button.w{border-color:var(--bad);outline:2px solid var(--bad)}
+.fb{margin-top:8px}
+.score{font-family:Fraunces,Georgia,serif;font-size:28px}
+</style>
+<section id="quiz" hidden>
+<h2>Quiz</h2>
+<p>Snabbkoll på begreppen. Klicka på det svar du tror är rätt.</p>
+<p class="score"><span id="qs">0</span> / <span id="qt"></span> rätt</p>
+<div id="quizList"></div>
+<button class="btn" id="qReset">Börja om</button>
+</section>
+
+<style>
+.tp-head{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:14px 16px;border-radius:12px;background:var(--card);margin-bottom:16px;position:sticky;top:50px;z-index:3}
+.clock{font-family:Fraunces,Georgia,serif;font-size:30px}
+.pts{display:flex;align-items:center;gap:8px;margin-top:8px;flex-wrap:wrap}
+.pts select{font:inherit;font-size:16px;min-height:40px;padding:4px 8px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.res{font-family:Fraunces,Georgia,serif;font-size:24px}
+</style>
+<section id="testprov" hidden>
+<h2>Testprov</h2>
+<p>Gör provet som ett riktigt prov: 25 minuter, papper och penna, miniräknare tillåten. Rätta sedan själv med facit och välj hur många poäng du fick på varje uppgift.</p>
+<div class="tp-head">
+<div><span class="clock" id="clock">25:00</span> <button class="btn pri" id="tStart">Starta</button> <button class="btn" id="tReset">Nollställ</button></div>
+<div class="res">Poäng: <span id="tSum">0</span> / <span id="tMax"></span></div>
+</div>
+<p id="tGrade" class="m">Riktmärke (ungefärligt, inte lärarens gränser): cirka 9 p motsvarar E-nivå och cirka 16 p C-nivå.</p>
+<div id="tpList"></div>
+</section>
+
+</main>
+
+<script>
+{
+const S={get(k,d){try{return JSON.parse(localStorage.getItem('mk2_'+k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem('mk2_'+k,JSON.stringify(v))}catch(e){}}};
+
+/* ---------- Filmer ---------- */
+const V='https://vidma.se/';
+const films=[
+ {s:'2.1',t:'Andragradsekvationer: rotmetoden, nollproduktmetoden och pq-formeln',u:'andragradsekvationer',m:1,ex:'Övningar 1–11'},
+ {s:'2.1',t:'Antalet lösningar till en andragradsekvation',u:'antalet-losningar-till-en-andragradsekvation',m:0,ex:'Övning 11'},
+ {s:'2.1',t:'Problemlösning med andragradsekvationer',u:'andragradsekvationer-tillampningar-och-problemlosning',m:0,ex:'Övningar 12–13'},
+ {s:'2.2',t:'Funktionsvärden och skrivsättet f(x)',u:'funktionsvarden-och-skrivsattet-fx',m:1,ex:'Övningar 14–16'},
+ {s:'2.2',t:'Grafer, definitionsmängd och värdemängd',u:'grafer-definitionsmangd-och-vardemangd',m:0,ex:'Övning 17'},
+ {s:'2.2',t:'Andragradsfunktioner: begrepp kopplade till grafen',u:'andragradsfunktioner',m:1,ex:'Övning 18'},
+ {s:'2.2',t:'Nollställen, symmetrilinje, min- och maxpunkt',u:'undersoka-andragradsfunktioner',m:1,ex:'Övningar 19–21'},
+ {s:'2.2',t:'Problemlösning med andragradsfunktioner',u:'andragradsfunktioner-tillampningar',m:0,ex:'Övningar 22–23'},
+ {s:'2.3',t:'Rationella exponenter och rötter',u:'rationella-exponenter',m:0,ex:'Övning 24'},
+ {s:'2.3',t:'Potensekvationer och rötter',u:'potensekvationer-och-rotter',m:1,ex:'Övningar 25–27'},
+ {s:'2.3',t:'Exponentialfunktioner: grundläggande förståelse',u:'exponentialfunktioner-grunder',m:1,ex:'Övningar 28–30'},
+ {s:'2.4',t:'10-logaritmer',u:'10-logaritmer',m:1,ex:'Övningar 31–34'},
+ {s:'2.4',t:'Lösa exponentialekvationer algebraiskt',u:'losa-exponentialekvationer-algebraiskt',m:1,ex:'Övningar 35–36'},
+ {s:'2.4',t:'Fler regler för logaritmer',u:'fler-regler-for-logaritmer',m:0,ex:'Minnesbild: tre regler'},
+ {s:'2.4',t:'Problemlösning med logaritmer',u:'problemlosning-med-logaritmer',m:1,ex:'Övningar 37–38'},
+ {s:'2.4',t:'Problemlösning med digitala verktyg',u:'problemlosning-med-digitala-verktyg',m:0,ex:'—'},
+ {s:'2.5',t:'Formel från graf (faktorform)',u:'faktorform-samt-skriva-funktionen-till-en-graf',m:0,ex:'Övningar 39–41'},
+ {s:'2.5',t:'Regression som hjälp vid problemlösning',u:'regression-i-problemlosning',m:0,ex:'—'}
+];
+const secName={'2.1':'Andragradsekvationer','2.2':'Andragradsfunktioner','2.3':'Potenser och exponentialfunktioner','2.4':'Logaritmer','2.5':'Från graf till formel'};
+let seen=S.get('seen',{});
+function renderFilms(){
+ let h='',last='',n=0;
+ films.forEach((f,i)=>{
+  if(f.s!==last){n++;h+=`<div class="step"><b>${n}</b><h3>${f.s} ${secName[f.s]}</h3></div>`;last=f.s}
+  h+=`<div class="film${seen[i]?' done':''}"><a class="play" href="${V+f.u}" aria-label="Spela filmen ${f.t}"></a><div><span class="tag ${f.m?'must':'opt'}">${f.m?'Måste':'Om du hinner'}</span><h3>${f.t}</h3><div class="m">Sedan: ${f.ex}</div><label><input type="checkbox" data-f="${i}" ${seen[i]?'checked':''}> Sett</label></div></div>`;
+ });
+ filmList.innerHTML=h;
+ const c=Object.values(seen).filter(Boolean).length;
+ fCount.textContent=c;fTot.textContent=films.length;fBar.style.width=(c/films.length*100)+'%';
+}
+filmList.addEventListener('change',e=>{const i=e.target.dataset.f;if(i==null)return;seen[i]=e.target.checked;S.set('seen',seen);renderFilms()});
+renderFilms();
+
+/* ---------- Plan ---------- */
+const plan=[
+ ['35 min','2.1 Andragradsekvationer',['Film: tre lösningsmetoder (måste)','Läs minnesbilderna för 2.1','Övningar 1–11, och 12–13 om det går bra']],
+ ['35 min','2.2 Andragradsfunktioner',['Film: f(x) och film: nollställen, min/max (måste)','Läs minnesbilderna för 2.2','Övningar 14–21, och 22–23 om det går bra']],
+ ['10 min','Paus',['Res dig, drick vatten, ät något']],
+ ['20 min','2.3 Potenser och exponentialfunktioner',['Film: potensekvationer och film: exponentialfunktioner (måste)','Övningar 24–30']],
+ ['30 min','2.4 Logaritmer',['Film: 10-logaritmer, film: exponentialekvationer och film: problemlösning (måste)','Läs receptet för exponentialekvationer','Övningar 31–38']],
+ ['10 min','2.5 Från graf till formel',['Läs minnesbilden för 2.5','Övningar 39–40']],
+ ['5 min','Quiz',['Gör quizet som uppvärmning']],
+ ['35 min','Testprov',['25 min prov med klockan på','10 min rättning med facit','Titta på filmen igen för det du missade']]
+];
+let pd=S.get('plan',{});
+function renderPlan(){planList.innerHTML=plan.map((p,i)=>`<div class="pass"><div class="t">${p[0]}</div><div><h3>${p[1]}</h3><ol>${p[2].map(x=>`<li>${x}</li>`).join('')}</ol><label><input type="checkbox" data-p="${i}" ${pd[i]?'checked':''}> Klart</label></div></div>`).join('')}
+planList.addEventListener('change',e=>{const i=e.target.dataset.p;if(i==null)return;pd[i]=e.target.checked;S.set('plan',pd)});
+renderPlan();
+
+/* ---------- Övningar ---------- */
+const ex=[
+ ['2.1','E','Lös ekvationen x² = 49','x = ±7','x² = 49\nx = ±√49 = ±7'],
+ ['2.1','E','Lös ekvationen 2x² = 50','x = ±5','2x² = 50   | dela med 2\nx² = 25\nx = ±5'],
+ ['2.1','E','Lös ekvationen x² − 7 = 0. Svara exakt och avrundat.','x = ±√7 ≈ ±2,65','x² = 7\nx = ±√7 ≈ ±2,65'],
+ ['2.1','E','Lös ekvationen x² − 5x = 0','x₁ = 0, x₂ = 5','Ingen konstant → bryt ut x\nx(x − 5) = 0\nx = 0 eller x − 5 = 0 → x = 5'],
+ ['2.1','E','Lös ekvationen 3x² + 12x = 0','x₁ = 0, x₂ = −4','Bryt ut 3x\n3x(x + 4) = 0\n3x = 0 → x = 0\nx + 4 = 0 → x = −4'],
+ ['2.1','E','Lös ekvationen (x − 4)(x + 1) = 0','x₁ = 4, x₂ = −1','Redan faktoriserad → nollproduktsmetoden\nx − 4 = 0 → x = 4\nx + 1 = 0 → x = −1'],
+ ['2.1','E','Lös ekvationen x² + 2x − 8 = 0','x₁ = 2, x₂ = −4','p = 2, q = −8\nx = −1 ± √(1 + 8)\nx = −1 ± 3\nx₁ = 2   x₂ = −4'],
+ ['2.1','E','Lös ekvationen x² − 6x + 5 = 0','x₁ = 5, x₂ = 1','p = −6, q = 5\nx = 3 ± √(9 − 5)\nx = 3 ± 2\nx₁ = 5   x₂ = 1'],
+ ['2.1','E','Lös ekvationen 2x² − 4x − 6 = 0','x₁ = 3, x₂ = −1','Dela med 2 först!\nx² − 2x − 3 = 0\nx = 1 ± √(1 + 3) = 1 ± 2\nx₁ = 3   x₂ = −1'],
+ ['2.1','C','Lös ekvationen x² + 4x + 4 = 0','x = −2 (en lösning, dubbelrot)','x = −2 ± √(4 − 4)\nx = −2 ± 0\nx = −2'],
+ ['2.1','C','Hur många lösningar har x² + 2x + 5 = 0?','Inga reella lösningar','Under roten: (p/2)² − q = 1 − 5 = −4\nNegativt → inga lösningar'],
+ ['2.1','C','En rektangel är 3 m längre än den är bred. Arean är 40 m². Hur lång och bred är den?','Bredd 5 m, längd 8 m','Bredd x, längd x + 3\nx(x + 3) = 40\nx² + 3x − 40 = 0\nx = −1,5 ± √(2,25 + 40) = −1,5 ± 6,5\nx₁ = 5   x₂ = −8 (orimligt)\nBredd 5 m, längd 8 m'],
+ ['2.1','C','Jag tänker på ett tal. Om jag adderar 3 och kvadrerar summan får jag 64. Vilket tal?','5 eller −11','(x + 3)² = 64\nx + 3 = ±8\nx = 8 − 3 = 5   eller   x = −8 − 3 = −11'],
+ ['2.2','E','f(x) = 2x + 5. Beräkna f(3).','f(3) = 11','f(3) = 2·3 + 5 = 11'],
+ ['2.2','E','f(x) = x² − 3. Beräkna f(−2).','f(−2) = 1','f(−2) = (−2)² − 3 = 4 − 3 = 1\nObs: (−2)² = +4'],
+ ['2.2','E','f(x) = 4x − 2. Lös ekvationen f(x) = 10.','x = 3','4x − 2 = 10\n4x = 12\nx = 3'],
+ ['2.2','E','Ett ljus är 30 cm och brinner ner 5 cm per timme. Skriv en formel och ange definitionsmängd och värdemängd.','h(x) = 30 − 5x, 0 ≤ x ≤ 6, 0 ≤ h ≤ 30','Startvärde 30, minskar 5 per timme → h(x) = 30 − 5x\nSlut när 30 − 5x = 0 → x = 6\nDefinitionsmängd: 0 ≤ x ≤ 6\nVärdemängd: 0 ≤ h ≤ 30'],
+ ['2.2','E','Har y = −2x² + 3x + 1 en max- eller minpunkt?','Maxpunkt','a = −2 är negativt → ledsen mun → maxpunkt'],
+ ['2.2','E','Bestäm nollställen, symmetrilinje och minpunkt för y = x² − 6x + 8.','Nollställen 2 och 4, symmetri x = 3, minpunkt (3, −1)','x² − 6x + 8 = 0\nx = 3 ± √(9 − 8) = 3 ± 1 → x = 2 och x = 4\nSymmetrilinje mitt emellan: x = 3\ny = 9 − 18 + 8 = −1\nMinpunkt (3, −1)'],
+ ['2.2','E','Bestäm minpunkten för y = x² + 2x − 3.','(−1, −4)','Nollställen: x = −1 ± √(1 + 3) = −1 ± 2 → 1 och −3\nSymmetri x = −1\ny = 1 − 2 − 3 = −4\nMinpunkt (−1, −4)'],
+ ['2.2','C','Bestäm maxpunkten för y = −x² + 4x + 5.','(2, 9)','Nollställen: −x² + 4x + 5 = 0 | ·(−1)\nx² − 4x − 5 = 0\nx = 2 ± √(4 + 5) = 2 ± 3 → 5 och −1\nSymmetri x = 2\ny = −4 + 8 + 5 = 9\nMaxpunkt (2, 9)'],
+ ['2.2','C','En boll kastas upp. Höjden är h(t) = 20t − 5t² meter efter t sekunder. När landar bollen och hur högt kommer den?','Landar efter 4 s, högst 20 m','h = 0: t(20 − 5t) = 0 → t = 0 och t = 4\nSymmetri t = 2\nh(2) = 40 − 20 = 20 m'],
+ ['2.2','C','Med 40 m staket ska en rektangulär hage byggas. Vilken är den största arean?','100 m² (10 × 10 m)','Halva omkretsen 20 → sidorna x och 20 − x\nA = x(20 − x), nollställen 0 och 20\nSymmetri x = 10\nA = 10 · 10 = 100 m²'],
+ ['2.3','E','Beräkna utan räknare: a) 16^(1/2)  b) 8^(1/3)  c) 3^(−2)  d) 7⁰','a) 4  b) 2  c) 1/9  d) 1','a) √16 = 4\nb) ∛8 = 2 (2·2·2 = 8)\nc) 1/3² = 1/9\nd) allt upphöjt till 0 är 1'],
+ ['2.3','E','Lös ekvationen x³ = 64','x = 4','x = 64^(1/3) = 4   (4·4·4 = 64)\nUdda exponent → ett svar'],
+ ['2.3','E','Lös ekvationen x⁴ = 81','x = ±3','x = ±81^(1/4) = ±3\nJämn exponent → två svar'],
+ ['2.3','C','Lös ekvationen x⁵ = 200. Avrunda till två decimaler.','x ≈ 2,89','x = 200^(1/5) ≈ 2,89'],
+ ['2.3','E','Ange förändringsfaktorn: a) ökning 12 %  b) minskning 30 %. Vad betyder c) 1,045  d) 0,92?','a) 1,12  b) 0,70  c) ökning 4,5 %  d) minskning 8 %','a) 1 + 0,12 = 1,12\nb) 1 − 0,30 = 0,70\nc) 1,045 − 1 = 0,045 = 4,5 % ökning\nd) 1 − 0,92 = 0,08 = 8 % minskning'],
+ ['2.3','E','En bil kostar 250 000 kr och minskar i värde med 15 % per år. Vad är den värd efter 3 år?','≈ 154 000 kr','y = 250 000 · 0,85ˣ\ny = 250 000 · 0,85³ ≈ 153 531 ≈ 154 000 kr'],
+ ['2.3','E','Efter en prishöjning med 20 % kostar en jacka 1 440 kr. Vad kostade den innan?','1 200 kr','1,2x = 1440\nx = 1440 / 1,2 = 1200 kr'],
+ ['2.4','E','Beräkna utan räknare: a) lg 1000  b) lg 0,1  c) lg 1  d) lg 10⁷','a) 3  b) −1  c) 0  d) 7','“10 upphöjt till vad?”\na) 10³ = 1000\nb) 10⁻¹ = 0,1\nc) 10⁰ = 1\nd) lg(10ᵃ) = a → 7'],
+ ['2.4','E','Lös ekvationen 10ˣ = 50','x = lg 50 ≈ 1,70','x = lg 50 ≈ 1,70'],
+ ['2.4','E','Lös ekvationen 4 · 10ˣ = 36','x = lg 9 ≈ 0,95','Dela med 4: 10ˣ = 9\nx = lg 9 ≈ 0,95'],
+ ['2.4','E','Lös ekvationen lg x = 2','x = 100','lg x = 2 betyder 10² = x\nx = 100'],
+ ['2.4','E','Lös ekvationen 3ˣ = 20','x ≈ 2,73','lg(3ˣ) = lg 20\nx · lg 3 = lg 20\nx = lg 20 / lg 3 ≈ 2,73'],
+ ['2.4','C','Lös ekvationen 100 · 1,05ˣ = 200','x ≈ 14,2','Dela med 100: 1,05ˣ = 2\nx · lg 1,05 = lg 2\nx = lg 2 / lg 1,05 ≈ 14,2'],
+ ['2.4','C','En by har 8 000 invånare och minskar med 3 % per år. När har den färre än 6 000 invånare?','Efter ca 9,4 år, alltså under det 10:e året','8000 · 0,97ˣ = 6000\n0,97ˣ = 0,75\nx = lg 0,75 / lg 0,97 ≈ 9,4'],
+ ['2.4','C','Ett sparkonto växer från 10 000 kr till 15 000 kr på 10 år. Vilken är den årliga procentuella ökningen?','≈ 4,1 % per år','x i basen → potensekvation\n10 000 · a¹⁰ = 15 000\na¹⁰ = 1,5\na = 1,5^(1/10) ≈ 1,041\nÖkning ≈ 4,1 %'],
+ ['2.5','E','En exponentialfunktion y = C · aˣ går genom (0, 50) och (1, 60). Bestäm funktionen.','y = 50 · 1,2ˣ','(0, 50) → C = 50\n(1, 60): 60 = 50 · a → a = 1,2\ny = 50 · 1,2ˣ'],
+ ['2.5','C','En exponentialfunktion y = C · aˣ går genom (0, 200) och (2, 50). Bestäm funktionen.','y = 200 · 0,5ˣ','C = 200\n50 = 200 · a²\na² = 0,25 → a = 0,5 (a > 0)\ny = 200 · 0,5ˣ'],
+ ['2.5','C','En andragradsfunktion y = ax² + bx + c går genom (0, 3), (1, 6) och (−1, 2). Bestäm funktionen.','y = x² + 2x + 3','(0, 3) → c = 3\n(1, 6): a + b + 3 = 6 → a + b = 3\n(−1, 2): a − b + 3 = 2 → a − b = −1\nAddera: 2a = 2 → a = 1, b = 2\ny = x² + 2x + 3']
+];
+let fsel='Alla';
+function renderEx(){
+ const tabs=['Alla','2.1','2.2','2.3','2.4','2.5'];
+ flt.innerHTML=tabs.map(t=>`<button aria-pressed="${t===fsel}" data-t="${t}">${t==='Alla'?'Alla':t+' '+secName[t]}</button>`).join('');
+ exList.innerHTML=ex.map((e,i)=>(fsel==='Alla'||fsel===e[0])?`<div class="q"><span class="n">${i+1}.</span>${e[2]}<span class="lv">${e[0]} · ${e[1]}</span><details><summary>Visa svar</summary><div class="ans">${e[3]}</div><details><summary>Visa lösningen steg för steg</summary><div class="ex">${e[4]}</div></details></details></div>`:'').join('');
+}
+flt.addEventListener('click',e=>{const t=e.target.dataset.t;if(!t)return;fsel=t;renderEx()});
+renderEx();
+
+/* ---------- Quiz ---------- */
+const qz=[
+ ['Vilken metod passar bäst för x² − 9x = 0?',['Nollproduktsmetoden','Kvadratrotsmetoden','Det går inte att lösa'],0,'Det finns ingen konstant, så du kan bryta ut x: x(x − 9) = 0.'],
+ ['Vilken metod passar bäst för 4x² = 36?',['pq-formeln','Kvadratrotsmetoden','Logaritmer'],1,'Det finns inget x-led: x² = 9, x = ±3.'],
+ ['Vad måste gälla innan du använder pq-formeln?',['Det måste stå 1·x² och 0 på ena sidan','Konstanten måste vara positiv','x-ledet måste saknas'],0,'Står det till exempel 5x² delar du först hela ekvationen med 5.'],
+ ['Under roten i pq-formeln blir det −4. Hur många lösningar finns?',['Två','En','Inga reella'],2,'Man kan inte ta roten ur ett negativt tal.'],
+ ['Grafen till y = −3x² + 2x + 1 har …',['en minpunkt','en maxpunkt','ingen extrempunkt'],1,'a = −3 är negativt, så grafen är en ledsen mun med en maxpunkt.'],
+ ['Var ligger symmetrilinjen?',['Mitt emellan nollställena','Vid y-axeln','Där grafen skär y-axeln'],0,'Extrempunkten ligger också på den linjen.'],
+ ['Vad betyder f(2)?',['f gånger 2','y-värdet när x = 2','x-värdet när y = 2'],1,'Stoppa in 2 i maskinen, ut kommer y.'],
+ ['Vilken är förändringsfaktorn vid en minskning med 25 %?',['0,25','1,25','0,75'],2,'1 − 0,25 = 0,75'],
+ ['I y = 500 · 1,03ˣ, vad är 500?',['Startvärdet','Ökningen per år','Förändringsfaktorn'],0,'C är värdet när x = 0.'],
+ ['Vilken är förändringsfaktorn vid en ökning med 2,5 %?',['1,25','1,025','0,025'],1,'1 + 0,025 = 1,025'],
+ ['Vad är lg 100?',['2','10','1000'],0,'10² = 100'],
+ ['Lös lg x = −1',['x = −10','x = 0,1','x = −1'],1,'10⁻¹ = 0,1'],
+ ['Hur löser du 5ˣ = 12?',['x = 12/5','x = lg 12 / lg 5','x = 12^(1/5)'],1,'Ta lg på båda sidor: x · lg 5 = lg 12.'],
+ ['Vilken av dessa är en exponentialekvation?',['x³ = 10','3ˣ = 10','3x = 10'],1,'x sitter i exponenten.'],
+ ['Lös x³ = 27',['x = 3','x = ±3','x = 9'],0,'Udda exponent ger ett svar: 3 · 3 · 3 = 27.'],
+ ['Vad är 9^(1/2)?',['4,5','3','81'],1,'Upphöjt till 1/2 betyder roten ur: √9 = 3.'],
+ ['Vad är 2⁰?',['0','2','1'],2,'Allt (utom 0) upphöjt till 0 är 1.'],
+ ['En exponentialfunktion går genom (0, 70). Vad är C?',['70','0','Går inte att veta'],0,'När x = 0 är a⁰ = 1, så y = C.']
+];
+let qa=S.get('quiz',{});
+function renderQuiz(){
+ quizList.innerHTML=qz.map((q,i)=>{const a=qa[i];return `<div class="q"><span class="n">${i+1}.</span>${q[0]}<div class="opts">${q[1].map((o,j)=>`<button data-q="${i}" data-o="${j}" class="${a==null?'':(j===q[2]?'r':(j===a?'w':''))}" ${a!=null?'disabled':''}>${o}</button>`).join('')}</div>${a!=null?`<div class="fb"><strong style="color:var(--${a===q[2]?'ok':'bad'})">${a===q[2]?'Rätt!':'Inte riktigt.'}</strong> ${q[3]}</div>`:''}</div>`}).join('');
+ qs.textContent=qz.filter((q,i)=>qa[i]===q[2]).length;qt.textContent=qz.length;
+}
+quizList.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;qa[b.dataset.q]=+b.dataset.o;S.set('quiz',qa);renderQuiz()});
+qReset.addEventListener('click',()=>{qa={};S.set('quiz',qa);renderQuiz()});
+renderQuiz();
+
+/* ---------- Testprov ---------- */
+const tp=[
+ ['E',1,'Lös ekvationen x² = 81','x = ±9','1 p för båda svaren'],
+ ['E',2,'Lös ekvationen x² − 4x = 0','x₁ = 0, x₂ = 4','x(x − 4) = 0\n1 p för att bryta ut x, 1 p för båda svaren'],
+ ['E',2,'Lös ekvationen x² + 4x − 12 = 0','x₁ = 2, x₂ = −6','x = −2 ± √(4 + 12) = −2 ± 4\n1 p för rätt insatt i pq-formeln, 1 p för båda svaren'],
+ ['E',1,'f(x) = 3x² − 1. Beräkna f(2).','f(2) = 11','3 · 2² − 1 = 3 · 4 − 1 = 11'],
+ ['E',3,'y = x² − 8x + 12. Bestäm a) nollställena  b) symmetrilinjen  c) minpunkten','a) 2 och 6  b) x = 4  c) (4, −4)','a) x = 4 ± √(16 − 12) = 4 ± 2 → 2 och 6   (1 p)\nb) mitt emellan: x = 4   (1 p)\nc) y = 16 − 32 + 12 = −4 → (4, −4)   (1 p)'],
+ ['E',1,'Beräkna lg 10 000 utan räknare.','4','10⁴ = 10 000'],
+ ['E',2,'Lös ekvationen 10ˣ = 25. Avrunda till två decimaler.','x = lg 25 ≈ 1,40','1 p för x = lg 25, 1 p för ≈ 1,40'],
+ ['C',2,'Lös ekvationen 2x² + 8x − 10 = 0','x₁ = 1, x₂ = −5','Dela med 2: x² + 4x − 5 = 0   (1 p)\nx = −2 ± √(4 + 5) = −2 ± 3 → 1 och −5   (1 p)'],
+ ['C',3,'En rektangel är 4 cm längre än den är bred. Arean är 60 cm². Bestäm sidornas längd.','6 cm och 10 cm','x(x + 4) = 60   (1 p)\nx² + 4x − 60 = 0 → x = −2 ± √(4 + 60) = −2 ± 8   (1 p)\nx = 6 (−10 är orimligt) → 6 cm och 10 cm   (1 p)'],
+ ['C',2,'Lös ekvationen 6ˣ = 40. Avrunda till två decimaler.','x ≈ 2,06','x · lg 6 = lg 40   (1 p)\nx = lg 40 / lg 6 ≈ 2,06   (1 p)'],
+ ['C',3,'Ett hus kostar 2 000 000 kr. Priset ökar med 4 % per år. Efter hur många år kostar huset 3 000 000 kr?','Efter ca 10 år (10,3 år)','2 000 000 · 1,04ˣ = 3 000 000   (1 p)\n1,04ˣ = 1,5 → x = lg 1,5 / lg 1,04   (1 p)\nx ≈ 10,3 → ca 10 år   (1 p)'],
+ ['C',3,'Grafen till y = C · aˣ går genom punkterna (0, 40) och (2, 90). Bestäm C och a.','y = 40 · 1,5ˣ','(0, 40) → C = 40   (1 p)\n90 = 40 · a² → a² = 2,25   (1 p)\na = 1,5 (a > 0)   (1 p)']
+];
+let tpP=S.get('tp',{});
+const tMaxV=tp.reduce((s,t)=>s+t[1],0);tMax.textContent=tMaxV;
+function renderTp(){
+ tpList.innerHTML=tp.map((t,i)=>`<div class="q"><span class="n">${i+1}.</span>${t[2]}<span class="lv">${t[0]} · ${t[1]} p</span><details><summary>Facit</summary><div class="ans">${t[3]}</div><div class="ex">${t[4]}</div></details><div class="pts"><label for="tp${i}">Mina poäng:</label><select id="tp${i}" data-i="${i}"><option value="">–</option>${Array.from({length:t[1]+1},(_,k)=>`<option ${tpP[i]===k?'selected':''}>${k}</option>`).join('')}</select></div></div>`).join('');
+ sumTp();
+}
+function sumTp(){const s=Object.values(tpP).reduce((a,b)=>a+(+b||0),0);tSum.textContent=s;
+ const done=Object.keys(tpP).length===tp.length;
+ tGrade.textContent=done?(s>=16?`Snyggt! ${s} p är runt C-nivå.`:s>=9?`Bra! ${s} p är runt E-nivå. Titta på filmerna för uppgifterna du missade.`:`${s} p. Titta på filmerna för uppgifterna du missade och prova övningarna igen.`)+' (Riktmärke, inte lärarens gränser.)':'Riktmärke (ungefärligt, inte lärarens gränser): cirka 9 p motsvarar E-nivå och cirka 16 p C-nivå.'}
+tpList.addEventListener('change',e=>{const i=e.target.dataset.i;if(i==null)return;if(e.target.value==='')delete tpP[i];else tpP[i]=+e.target.value;S.set('tp',tpP);sumTp()});
+renderTp();
+let left=25*60,tid=null;
+const fmt=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
+tStart.addEventListener('click',()=>{if(tid){clearInterval(tid);tid=null;tStart.textContent='Fortsätt';return}tStart.textContent='Pausa';tid=setInterval(()=>{left--;clock.textContent=fmt(Math.max(left,0));if(left<=0){clearInterval(tid);tid=null;clock.textContent='Tiden är slut!';tStart.textContent='Starta'}},1000)});
+tReset.addEventListener('click',()=>{clearInterval(tid);tid=null;left=25*60;clock.textContent='25:00';tStart.textContent='Starta';tpP={};S.set('tp',tpP);renderTp()});
+
+/* ---------- Grafer ---------- */
+const NS='http://www.w3.org/2000/svg';
+function plot(svg,o){
+ const vb=svg.viewBox.baseVal,W=vb.width,H=vb.height,pad=26;
+ const X=x=>pad+(x-o.x[0])/(o.x[1]-o.x[0])*(W-2*pad),Y=y=>H-pad-(y-o.y[0])/(o.y[1]-o.y[0])*(H-2*pad);
+ let s='';
+
+ s+=`<g stroke="currentColor" opacity=".18">`;for(let x=Math.ceil(o.x[0]);x<=o.x[1];x+=o.gx||1)s+=`<line x1="${X(x)}" y1="${pad}" x2="${X(x)}" y2="${H-pad}"/>`;for(let y=Math.ceil(o.y[0]/(o.gy||1))*(o.gy||1);y<=o.y[1];y+=o.gy||1)s+=`<line x1="${pad}" y1="${Y(y)}" x2="${W-pad}" y2="${Y(y)}"/>`;s+='</g>';
+ s+=`<g stroke="currentColor" stroke-width="1.6"><line x1="${pad}" y1="${Y(0)}" x2="${W-pad}" y2="${Y(0)}"/><line x1="${X(0)}" y1="${pad}" x2="${X(0)}" y2="${H-pad}"/></g>`;
+ (o.v||[]).forEach(x=>s+=`<line x1="${X(x)}" y1="${pad}" x2="${X(x)}" y2="${H-pad}" stroke="var(--bad)" stroke-width="2" stroke-dasharray="6 5"/>`);
+ o.f.forEach(f=>{let d='';for(let i=0;i<=200;i++){const x=o.x[0]+(o.x[1]-o.x[0])*i/200,y=f.f(x);if(y<o.y[0]-5||y>o.y[1]+5)continue;d+=(d?'L':'M')+X(x).toFixed(1)+' '+Y(y).toFixed(1)}s+=`<path clip-path="url(#c${svg.id})" d="${d}" fill="none" stroke="${f.c}" stroke-width="3.5" stroke-linecap="round"/>`;if(f.l)s+=`<text x="${X(f.l[0])}" y="${Y(f.l[1])}" style="fill:${f.c};font-weight:700">${f.l[2]}</text>`});
+ (o.p||[]).forEach(p=>s+=`<circle cx="${X(p[0])}" cy="${Y(p[1])}" r="5.5" fill="var(--blue)" stroke="var(--bg)" stroke-width="2"/><text x="${X(p[0])+(p[3]||8)}" y="${Y(p[1])+(p[4]||-8)}">${p[2]}</text>`);
+ svg.innerHTML=`<defs><clipPath id="c${svg.id}"><rect x="${pad}" y="${pad}" width="${W-2*pad}" height="${H-2*pad}"/></clipPath></defs>`+s;
+ svg.style.color='var(--ink)';
+}
+plot(gPar,{x:[-1,5],y:[-2,5],f:[{f:x=>x*x-4*x+3,c:'var(--blue)'}],v:[2],p:[[1,0,'(1, 0)',-44,-8],[3,0,'(3, 0)',8,-8],[2,-1,'min (2, −1)',10,16]]});
+gPar.insertAdjacentHTML('beforeend','<text x="166" y="40" style="fill:var(--bad)">x = 2</text>');
+plot(gExp,{x:[0,8],y:[0,4],f:[{f:x=>1.15**x,c:'var(--blue)',l:[5.6,3.3,'a = 1,15 ökar']},{f:x=>3*0.8**x,c:'var(--bad)',l:[3.3,1.65,'a = 0,8 minskar']}],p:[]});
+plot(gTwo,{x:[-1,3],y:[0,350],gy:50,f:[{f:x=>100*1.5**x,c:'var(--blue)'}],p:[[0,100,'(0, 100)',8,-10],[2,225,'(2, 225)',-70,-10]]});
+gMun.innerHTML=`<g fill="none" stroke-width="4" stroke-linecap="round"><path d="M20 30 Q80 160 140 30" stroke="var(--blue)"/><path d="M180 120 Q240 -10 300 120" stroke="var(--bad)"/></g><circle cx="80" cy="95" r="5" fill="var(--blue)"/><circle cx="240" cy="55" r="5" fill="var(--bad)"/><text x="48" y="128">a &gt; 0 → min</text><text x="200" y="145">a &lt; 0 → max</text>`;
+
+/* ---------- Flikar ---------- */
+const tabs=['filmer','plan','inlasning','ovningar','quiz','testprov'];
+function show(){const h=location.hash.slice(1),t=tabs.includes(h)?h:'filmer';tabs.forEach(x=>document.getElementById(x).hidden=x!==t);document.querySelectorAll('nav a').forEach(a=>a.setAttribute('aria-current',a.getAttribute('href')==='#'+t));}
+addEventListener('hashchange',()=>{show();scrollTo(0,0)});show();
+}
+</script>
+</body>
+</html>
